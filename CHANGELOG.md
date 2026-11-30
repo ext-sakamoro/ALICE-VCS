@@ -4,6 +4,9 @@ All notable changes to ALICE-VCS will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- 依存: alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を解決から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定)
+
 ### Changed
 - security-audit: cargo-audit と cargo-deny を taiki-e/install-action (commit で固定) の prebuilt で入れ、版を cargo-deny 0.22.1 / cargo-audit 0.23.0 に固定した (版の無い cargo install は rust-toolchain 1.92.0 で cargo-deny 0.22.1 を build できなかった)
 - `scripts/sibling_coverage_guard.py` と試験を共有の新しい bytes に揃えた (git の branch = main で引く alice-* も sibling として数える)
